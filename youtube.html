@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube UI Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing Material Icons for UI elements -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for webkit to match YouTube's style */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #a1a1aa; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+    </style>
+</head>
+<body class="bg-white text-black h-screen flex flex-col overflow-hidden font-sans">
+
+    <!-- 1. Top Navbar -->
+    <header class="flex items-center justify-between px-4 py-2 sticky top-0 bg-white z-50">
+        <!-- Left: Menu & Logo -->
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-gray-100 rounded-full transition"><span class="material-icons">menu</span></button>
+            <div class="flex items-center gap-1 cursor-pointer">
+                <!-- Mock YouTube Logo -->
+                <div class="bg-red-600 text-white rounded-lg px-2 py-0.5 font-bold tracking-tighter flex items-center">
+                    <span class="material-icons text-sm mr-1">play_arrow</span>YouTube
+                </div>
+            </div>
+        </div>
+
+        <!-- Center: Search Bar -->
+        <div class="flex-1 max-w-2xl flex items-center gap-2 ml-10">
+            <div class="flex w-full border border-gray-300 rounded-full overflow-hidden shadow-inner focus-within:border-blue-500 ml-4">
+                <input type="text" placeholder="Search" class="w-full px-4 py-2 outline-none text-gray-700 bg-white">
+                <button class="px-5 bg-gray-50 border-l border-gray-300 hover:bg-gray-100 transition flex items-center justify-center">
+                    <span class="material-icons text-gray-600 text-xl">search</span>
+                </button>
+            </div>
+            <button class="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition"><span class="material-icons">mic</span></button>
+        </div>
+
+        <!-- Right: Profile & Actions -->
+        <div class="flex items-center gap-3">
+            <button class="p-2 hover:bg-gray-100 rounded-full transition hidden sm:block"><span class="material-icons">video_call</span></button>
+            <button class="p-2 hover:bg-gray-100 rounded-full transition hidden sm:block"><span class="material-icons">notifications</span></button>
+            <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer font-bold text-sm ml-2">
+                U
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (Sidebar + Video Grid) -->
+    <div class="flex flex-1 overflow-hidden">
+
+        <!-- 2. Sidebar -->
+        <aside class="w-60 hidden md:flex flex-col overflow-y-auto px-3 py-2 space-y-1">
+            <a href="#" class="flex items-center gap-4 p-3 bg-gray-100 rounded-lg hover:bg-gray-200 font-medium"><span class="material-icons">home</span> Home</a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">bolt</span> Shorts</a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">subscriptions</span> Subscriptions</a>
+            <hr class="my-2 border-gray-200">
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">video_library</span> Library</a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">history</span> History</a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">smart_display</span> Your videos</a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100"><span class="material-icons text-gray-600">watch_later</span> Watch later</a>
+            <hr class="my-2 border-gray-200">
+            <h3 class="px-3 py-2 font-semibold text-gray-800">Subscriptions</h3>
+            <!-- Mock Subscriptions -->
+            <a href="#" class="flex items-center gap-4 p-2 rounded-lg hover:bg-gray-100"><div class="w-6 h-6 bg-red-400 rounded-full"></div> Tech Channel</a>
+            <a href="#" class="flex items-center gap-4 p-2 rounded-lg hover:bg-gray-100"><div class="w-6 h-6 bg-blue-400 rounded-full"></div> Gaming Hub</a>
+            <a href="#" class="flex items-center gap-4 p-2 rounded-lg hover:bg-gray-100"><div class="w-6 h-6 bg-green-400 rounded-full"></div> Daily News</a>
+        </aside>
+
+        <!-- 3. Video Feed Area -->
+        <main class="flex-1 overflow-y-auto bg-white flex flex-col">
+            
+            <!-- Category Chips -->
+            <div class="flex gap-3 px-6 py-3 border-y border-gray-100 sticky top-0 bg-white z-40 overflow-x-auto whitespace-nowrap hide-scroll">
+                <button class="bg-black text-white px-3 py-1.5 rounded-lg text-sm font-medium">All</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Gaming</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Music</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Live</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Mixes</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Podcasts</button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition">Programming</button>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8 p-6">
+                
+                <!-- Video Card 1 -->
+                <div class="flex flex-col gap-3 cursor-pointer group">
+                    <div class="relative w-full aspect-video bg-gray-200 rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/tech/600/338" alt="Thumbnail" class="object-cover w-full h-full group-hover:scale-105 transition duration-200">
+                        <span class="absolute bottom-2 right-2 bg-black bg-opacity-80 text-white text-xs font-medium px-1.5 py-0.5 rounded">12:34</span>
+                    </div>
+                    <div class="flex gap-3 pr-6">
+                        <div class="w-9 h-9 rounded-full bg-purple-500 flex-shrink-0 mt-1"></div>
+                        <div class="flex flex-col">
+                            <h3 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600">Building a fullstack application in 2024</h3>
+                            <p class="text-sm text-gray-500 mt-1 hover:text-gray-800">Code Master</p>
+                            <p class="text-sm text-gray-500">1.2M views • 2 months ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="flex flex-col gap-3 cursor-pointer group">
+                    <div class="relative w-full aspect-video bg-gray-200 rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/nature/600/338" alt="Thumbnail" class="object-cover w-full h-full group-hover:scale-105 transition duration-200">
+                        <span class="absolute bottom-2 right-2 bg-black bg-opacity-80 text-white text-xs font-medium px-1.5 py-0.5 rounded">8:15</span>
+                    </div>
+                    <div class="flex gap-3 pr-6">
+                        <div class="w-9 h-9 rounded-full bg-yellow-500 flex-shrink-0 mt-1"></div>
+                        <div class="flex flex-col">
+                            <h3 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600">The most beautiful places on Earth (4K)</h3>
+                            <p class="text-sm text-gray-500 mt-1 hover:text-gray-800">Nature Explorer</p>
+                            <p class="text-sm text-gray-500">500K views • 3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Video Card 3 -->
+                 <div class="flex flex-col gap-3 cursor-pointer group">
+                    <div class="relative w-full aspect-video bg-gray-200 rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/space/600/338" alt="Thumbnail" class="object-cover w-full h-full group-hover:scale-105 transition duration-200">
+                        <span class="absolute bottom-2 right-2 bg-black bg-opacity-80 text-white text-xs font-medium px-1.5 py-0.5 rounded">45:00</span>
+                    </div>
+                    <div class="flex gap-3 pr-6">
+                        <div class="w-9 h-9 rounded-full bg-blue-500 flex-shrink-0 mt-1"></div>
+                        <div class="flex flex-col">
+                            <h3 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600">Understanding Black Holes and the Universe</h3>
+                            <p class="text-sm text-gray-500 mt-1 hover:text-gray-800">Science Today</p>
+                            <p class="text-sm text-gray-500">2.1M views • 1 year ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Card 4 -->
+                <div class="flex flex-col gap-3 cursor-pointer group">
+                    <div class="relative w-full aspect-video bg-gray-200 rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/food/600/338" alt="Thumbnail" class="object-cover w-full h-full group-hover:scale-105 transition duration-200">
+                        <span class="absolute bottom-2 right-2 bg-black bg-opacity-80 text-white text-xs font-medium px-1.5 py-0.5 rounded">15:20</span>
+                    </div>
+                    <div class="flex gap-3 pr-6">
+                        <div class="w-9 h-9 rounded-full bg-red-500 flex-shrink-0 mt-1"></div>
+                        <div class="flex flex-col">
+                            <h3 class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug group-hover:text-blue-600">Making the Ultimate Burger at Home</h3>
+                            <p class="text-sm text-gray-500 mt-1 hover:text-gray-800">Chef's Kitchen</p>
+                            <p class="text-sm text-gray-500">890K views • 2 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
